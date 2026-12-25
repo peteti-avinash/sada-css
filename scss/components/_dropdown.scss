@@ -123,8 +123,9 @@
   // Dropdown inside a nav
   // ––––––––––––––––––––
   #{$parent-selector} nav details.dropdown {
-    display: inline;
-    margin: calc(var(#{$css-var-prefix}nav-element-spacing-vertical) * -1) 0;
+    // The menu can't be placed below its button in an inline element
+    display: block;
+    margin: 0;
 
     > summary {
       &::after {
@@ -160,12 +161,12 @@
     display: flex;
     z-index: 99;
     position: absolute;
-    left: 0;
     flex-direction: column;
     width: 100%;
     min-width: fit-content;
     margin: 0;
     margin-top: var(#{$css-var-prefix}outline-width);
+    inset-inline-start: 0;
     padding: 0;
     border: var(#{$css-var-prefix}border-width) solid var(#{$css-var-prefix}dropdown-border-color);
     border-radius: var(#{$css-var-prefix}border-radius);

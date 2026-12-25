@@ -25,14 +25,14 @@
       margin-bottom: 0;
 
       &:not(:first-child) {
-        margin-left: 0;
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
+        margin-inline-start: 0;
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
       }
 
       &:not(:last-child) {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
       }
 
       &:focus {
@@ -48,7 +48,7 @@
     input:not([type="checkbox"], [type="radio"]),
     select {
       &:not(:first-child) {
-        margin-left: calc(var(#{$css-var-prefix}border-width) * -1);
+        margin-inline-start: calc(var(#{$css-var-prefix}border-width) * -1);
       }
     }
 
@@ -101,19 +101,82 @@
           box-shadow: none;
         }
       }
+
+      // Helper text goes below the group, not next to its fields
+      &:has(> small) {
+        flex-wrap: wrap;
+        box-shadow: none;
+
+        > small {
+          flex: 0 0 100%;
+          order: 1;
+          margin-top: calc(var(#{$css-var-prefix}spacing) * 0.25);
+        }
+
+        // Fields share the first line and leave room for the buttons
+        input:not(
+            [type="checkbox"],
+            [type="radio"],
+            [type="submit"],
+            [type="button"],
+            [type="reset"]
+          ),
+        select {
+          flex: 1000 1 0;
+          width: 0;
+          min-width: 0;
+          border-color: var(#{$css-var-prefix}border-color);
+        }
+
+        // The last field is no longer the last child
+        > :has(+ small:last-child) {
+          border-start-end-radius: var(#{$css-var-prefix}border-radius);
+          border-end-end-radius: var(#{$css-var-prefix}border-radius);
+        }
+
+        // There is no group box shadow around the helper text, so each button has its own
+        button,
+        [type="submit"],
+        [type="reset"],
+        [type="button"],
+        [role="button"] {
+          &:focus {
+            box-shadow: var(#{$css-var-prefix}box-shadow);
+          }
+        }
+      }
     }
+  }
+
+  // Date inputs don't get narrower than their text by themselves
+  #{$parent-selector} :is([role="search"], [role="group"]) {
+    :is([type="date"], [type="datetime-local"], [type="month"], [type="time"], [type="week"]) {
+      min-width: 0;
+    }
+  }
+
+  // Helper text
+  #{$parent-selector} :where([role="search"], [role="group"]) > small {
+    color: var(#{$css-var-prefix}muted-color);
   }
 
   #{$parent-selector} [role="search"] {
     > * {
       &:first-child {
-        border-top-left-radius: 5rem;
-        border-bottom-left-radius: 5rem;
+        border-start-start-radius: 5rem;
+        border-end-start-radius: 5rem;
       }
 
       &:last-child {
-        border-top-right-radius: 5rem;
-        border-bottom-right-radius: 5rem;
+        border-start-end-radius: 5rem;
+        border-end-end-radius: 5rem;
+      }
+    }
+
+    @supports selector(:has(*)) {
+      > :has(+ small:last-child) {
+        border-start-end-radius: 5rem;
+        border-end-end-radius: 5rem;
       }
     }
   }

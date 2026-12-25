@@ -1,6 +1,6 @@
 {
-  "name": "picocss/pico",
-  "description": "Minimal CSS Framework for semantic HTML.",
+  "name": "peteti-avinash/sada-css",
+  "description": "Pico CSS 2.1.1 plus bug fixes. Same file names, classes and variables.",
   "keywords": [
     "css",
     "css-framework",
@@ -14,17 +14,21 @@
     "scss-framework",
     "semantic"
   ],
-  "homepage": "https://picocss.com",
+  "homepage": "https://peteti-avinash.github.io/sada-css/",
   "authors": [
     {
       "name": "Lucas Larroche",
-      "email": "lucas@larroche.com",
       "homepage": "https://lucaslarroche.com",
-      "role": "Developer"
+      "role": "Author of Pico CSS"
+    },
+    {
+      "name": "peteti-avinash",
+      "homepage": "https://github.com/peteti-avinash",
+      "role": "Maintainer"
     }
   ],
   "support": {
-    "issues": "https://github.com/picocss/pico/issues/"
+    "issues": "https://github.com/peteti-avinash/sada-css/issues"
   },
   "license": "MIT"
 }

@@ -33,13 +33,14 @@
 
     // Content
     > article {
-      $close-selector: if(
-        $enable-classes,
-        ".close, :is(a, button)[rel=prev]",
-        ":is(a, button)[rel=prev]"
-      );
+      $close-selector: ":is(a, button)[rel=prev]";
+      @if $enable-classes {
+        $close-selector: ".close, :is(a, button)[rel=prev]";
+      }
       width: 100%;
       max-height: calc(100vh - var(#{$css-var-prefix}spacing) * 2);
+      // Leave out the address bar on phones
+      max-height: calc(100dvh - var(#{$css-var-prefix}spacing) * 2);
       margin: var(#{$css-var-prefix}spacing);
       overflow: auto;
 
@@ -55,28 +56,31 @@
         }
       }
 
-      > header {
+      > header,
+      > form > header {
         > * {
           margin-bottom: 0;
         }
 
         #{$close-selector} {
           margin: 0;
-          margin-left: var(#{$css-var-prefix}spacing);
+          margin-inline-start: var(#{$css-var-prefix}spacing);
           padding: 0;
           float: right;
+          float: inline-end;
         }
       }
 
-      > footer {
-        text-align: right;
+      > footer,
+      > form > footer {
+        text-align: end;
 
         button,
         [role="button"] {
           margin-bottom: 0;
 
           &:not(:first-of-type) {
-            margin-left: calc(var(#{$css-var-prefix}spacing) * 0.5);
+            margin-inline-start: calc(var(#{$css-var-prefix}spacing) * 0.5);
           }
         }
       }
@@ -88,7 +92,7 @@
         height: 1rem;
         margin-top: calc(var(#{$css-var-prefix}spacing) * -1);
         margin-bottom: var(#{$css-var-prefix}spacing);
-        margin-left: auto;
+        margin-inline-start: auto;
         border: none;
         background-image: var(#{$css-var-prefix}icon-close);
         background-position: center;

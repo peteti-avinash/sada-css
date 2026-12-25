@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <!-- css -->
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><a id="nav-link" href="#">Link</a></li>
+          <li><button id="nav-button">Button</button></li>
+          <li><a id="nav-link-button" href="#" role="button">Link button</a></li>
+        </ul>
+        <ul>
+          <li>
+            <details class="dropdown" open>
+              <summary id="menu-button">Account</summary>
+              <ul id="menu" dir="rtl">
+                <li><a href="#">Profile</a></li>
+                <li><a href="#">Logout</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <nav aria-label="breadcrumb">
+        <ul>
+          <li><a id="crumb" href="#">Home</a></li>
+          <li>Page</li>
+        </ul>
+      </nav>
+    </header>
+    <main class="container">
+      <ul>
+        <li id="item">
+          two
+          <ul>
+            <li id="nested-first">a</li>
+            <li id="nested-last">b</li>
+          </ul>
+        </li>
+        <li id="next">three</li>
+      </ul>
+      <fieldset role="group" id="group">
+        <input id="group-input" aria-invalid="true" />
+        <small id="group-small">Not a valid domain</small>
+        <input id="group-button" type="submit" value="Check" />
+      </fieldset>
+      <fieldset role="group">
+        <input /><button id="last-button">Go</button><small>Helper</small>
+      </fieldset>
+      <form role="search">
+        <input id="search" type="search" /><input id="busy" type="submit" aria-busy="true" />
+      </form>
+      <div class="grid" style="width: 700px">
+        <fieldset role="group" id="date-group">
+          <input type="datetime-local" /><button id="date-button">Set</button>
+        </fieldset>
+        <div></div>
+        <div></div>
+      </div>
+      <article id="card">Card</article>
+    </main>
+    <dialog open>
+      <article id="dialog">
+        <form>
+          <header id="dialog-header">
+            <button id="dialog-close" aria-label="Close" rel="prev"></button>
+            <p>Title</p>
+          </header>
+          <footer id="dialog-footer"><button id="dialog-a">A</button><button id="dialog-b">B</button></footer>
+        </form>
+      </article>
+    </dialog>
+  </body>
+</html>

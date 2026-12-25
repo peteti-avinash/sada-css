@@ -10,11 +10,11 @@
 }
 
 // Generate a shadow layer
-@function shadow-layer($elevation, $blur, $opacity, $color) {
-  @return #{($elevation * 0.5)} #{$elevation} #{$blur} #{rgba($color, $opacity)};
+@function shadow-layer($elevation, $blur, $opacity, $color, $spread: 0) {
+  @return #{($elevation * 0.5)} #{$elevation} #{$blur} #{$spread} #{rgba($color, $opacity)};
 }
 
-// Generate a shadow with 7 layers
+// Generate a shadow with 8 layers
 @function shadow($color) {
   $box-shadow-elevation: 1rem;
   $box-shadow-blur-strength: 6rem;
@@ -50,6 +50,26 @@
       $box-shadow-opacity * 0.717,
       $color
     ),
-    shadow-layer($box-shadow-elevation, $box-shadow-blur-strength, $box-shadow-opacity, $color),
+    // These two look like one layer with the full blur, which browsers draw very slowly
+    shadow-layer(
+        $box-shadow-elevation,
+        $box-shadow-blur-strength * 0.417,
+        $box-shadow-opacity * 0.467,
+        $color,
+        $box-shadow-blur-strength * 0.083
+      ),
+    shadow-layer(
+      $box-shadow-elevation,
+      $box-shadow-blur-strength * 0.417,
+      $box-shadow-opacity * 0.205,
+      $color,
+      $box-shadow-blur-strength * 0.667
+    ),
     0 0 0 0.0625rem #{rgba($color, ($box-shadow-opacity * 0.25))};
+}
+
+// Loading icon (animated)
+// Inspired by https://codepen.io/aleksander351/pen/KzgKPo
+@function icon-loading($color) {
+  @return url("data:image/svg+xml,%3Csvg fill='none' height='24' width='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' %3E%3Cstyle%3E g %7B animation: rotate 2s linear infinite; transform-origin: center center; %7D circle %7B stroke-dasharray: 75,100; stroke-dashoffset: -5; animation: dash 1.5s ease-in-out infinite; stroke-linecap: round; %7D @keyframes rotate %7B 0%25 %7B transform: rotate(0deg); %7D 100%25 %7B transform: rotate(360deg); %7D %7D @keyframes dash %7B 0%25 %7B stroke-dasharray: 1,100; stroke-dashoffset: 0; %7D 50%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -17.5; %7D 100%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -62; %7D %7D %3C/style%3E%3Cg%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='#{display-rgb($color)}' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E");
 }

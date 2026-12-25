@@ -32,6 +32,26 @@
     }
   }
 
+  // Inputs can't have a ::before, so the icon is their background
+  #{$parent-selector} input:is([type="submit"], [type="button"], [type="reset"])[aria-busy="true"] {
+    padding-inline-start: calc(
+      var(#{$css-var-prefix}form-element-spacing-horizontal) +
+        1em +
+        var(#{$css-var-prefix}spacing) *
+        0.5
+    );
+    background-image: var(#{$css-var-prefix}icon-loading);
+    background-position: left var(#{$css-var-prefix}form-element-spacing-horizontal) center;
+    background-size: 1em auto;
+    background-repeat: no-repeat;
+  }
+
+  [dir="rtl"]
+    #{$parent-selector}
+    input:is([type="submit"], [type="button"], [type="reset"])[aria-busy="true"] {
+    background-position: right var(#{$css-var-prefix}form-element-spacing-horizontal) center;
+  }
+
   // Buttons and links
   #{$parent-selector} button,
   #{$parent-selector} [type="submit"],

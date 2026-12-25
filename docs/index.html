@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Sada CSS: Pico CSS plus bug fixes</title>
+    <meta name="description" content="Pico CSS 2.1.1 plus bug fixes, a drop-in replacement now that Pico is no longer maintained. Same file names, classes and variables." />
+    <link rel="canonical" href="https://peteti-avinash.github.io/sada-css/" />
+    <link id="css" rel="stylesheet" href="https://cdn.jsdelivr.net/gh/peteti-avinash/sada-css@2.1.2/css/pico.min.css" />
+    <style>
+      #bar { position: sticky; top: 0; z-index: 100; padding: 0.75rem 0; background: var(--pico-background-color); border-bottom: 1px solid var(--pico-muted-border-color); }
+      #bar .container { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; align-items: center; }
+      #bar label { margin: 0; }
+      section > h2 { font-size: 1.1rem; }
+    </style>
+  </head>
+  <body>
+    <div id="bar">
+      <div class="container">
+        <strong>Show with:</strong>
+        <label><input type="radio" name="css" value="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css" /> Pico CSS 2.1.1</label>
+        <label><input type="radio" name="css" value="https://cdn.jsdelivr.net/gh/peteti-avinash/sada-css@2.1.2/css/pico.min.css" checked /> Sada CSS</label>
+        <label><input type="checkbox" id="rtl" role="switch" /> Right to left</label>
+      </div>
+    </div>
+    <main class="container">
+      <hgroup>
+        <h1>Sada CSS</h1>
+        <p>Pico CSS 2.1.1 plus bug fixes. Switch above and watch the parts below change.</p>
+      </hgroup>
+      <p><a href="https://github.com/peteti-avinash/sada-css">How to use it, on GitHub</a></p>
+
+      <section>
+        <h2>Nav with buttons and a menu</h2>
+        <nav>
+          <ul>
+            <li><strong>Acme</strong></li>
+          </ul>
+          <ul>
+            <li><button type="button">Button</button></li>
+            <li><a href="#" role="button">Link</a></li>
+            <li>
+              <details class="dropdown">
+                <summary>Account</summary>
+                <ul dir="rtl">
+                  <li><a href="#">Profile</a></li>
+                  <li><a href="#">Settings</a></li>
+                  <li><a href="#">Logout</a></li>
+                </ul>
+              </details>
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label="breadcrumb">
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li>Item</li>
+          </ul>
+        </nav>
+      </section>
+
+      <section>
+        <h2>Groups</h2>
+        <fieldset role="group">
+          <input aria-label="Domain" aria-invalid="true" value="example" />
+          <small>This is not a valid domain</small>
+          <input type="button" value="Check" />
+        </fieldset>
+        <form role="search">
+          <input type="search" aria-label="Search" placeholder="Search" />
+          <input type="button" value="Search" aria-busy="true" />
+        </form>
+        <div class="grid">
+          <fieldset role="group">
+            <input type="datetime-local" aria-label="From" /><button type="button">Set</button>
+          </fieldset>
+          <fieldset role="group">
+            <input type="datetime-local" aria-label="To" /><button type="button">Set</button>
+          </fieldset>
+          <fieldset role="group">
+            <input type="datetime-local" aria-label="Reminder" /><button type="button">Set</button>
+          </fieldset>
+        </div>
+      </section>
+
+      <section>
+        <h2>Nested list</h2>
+        <ul>
+          <li>One</li>
+          <li>
+            Two
+            <ul>
+              <li>Two A</li>
+              <li>Two B</li>
+            </ul>
+          </li>
+          <li>Three</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Dialog with a form</h2>
+        <button type="button" id="open">Open the dialog</button>
+      </section>
+    </main>
+    <footer class="container">
+      <small>Pico CSS was made by Lucas Larroche. Sada CSS is a separate project and not connected to it.</small>
+    </footer>
+
+    <dialog id="dialog">
+      <article>
+        <form method="dialog">
+          <header>
+            <button aria-label="Close" rel="prev"></button>
+            <p><strong>Confirm your order</strong></p>
+          </header>
+          <p>Do you want to place this order?</p>
+          <footer>
+            <button class="secondary">Cancel</button>
+            <button>Confirm</button>
+          </footer>
+        </form>
+      </article>
+    </dialog>
+
+    <script>
+      for (const radio of document.getElementsByName("css")) {
+        radio.addEventListener("change", () => (document.getElementById("css").href = radio.value));
+      }
+      document.getElementById("rtl").addEventListener("change", (event) => {
+        document.documentElement.dir = event.target.checked ? "rtl" : "ltr";
+      });
+      document.getElementById("open").addEventListener("click", () => {
+        document.getElementById("dialog").showModal();
+      });
+      document.addEventListener("click", (event) => {
+        if (event.target.closest('a[href="#"]')) event.preventDefault();
+      });
+    </script>
+  </body>
+</html>

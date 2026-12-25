@@ -1,7 +1,8 @@
 @charset "UTF-8";
 /*!
- * Pico CSS ✨ v2.1.1 (https://picocss.com)
- * Copyright 2019-2025 - Licensed under MIT
+ * Sada CSS v2.1.2 (https://github.com/peteti-avinash/sada-css)
+ * Based on Pico CSS v2.1.1 (https://picocss.com)
+ * Copyright 2019-2025 Pico, 2026 peteti-avinash - Licensed under MIT
  */
 /**
  * Styles
@@ -193,6 +194,10 @@ input:not([type=submit],
   filter: brightness(0) invert(0);
 }
 
+.pico input[aria-busy=true]:is([type=submit], [type=button], [type=reset]) {
+  background-image: url("data:image/svg+xml,%3Csvg fill='none' height='24' width='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' %3E%3Cstyle%3E g %7B animation: rotate 2s linear infinite; transform-origin: center center; %7D circle %7B stroke-dasharray: 75,100; stroke-dashoffset: -5; animation: dash 1.5s ease-in-out infinite; stroke-linecap: round; %7D @keyframes rotate %7B 0%25 %7B transform: rotate(0deg); %7D 100%25 %7B transform: rotate(360deg); %7D %7D @keyframes dash %7B 0%25 %7B stroke-dasharray: 1,100; stroke-dashoffset: 0; %7D 50%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -17.5; %7D 100%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -62; %7D %7D %3C/style%3E%3Cg%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='rgb(0, 0, 0)' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E");
+}
+
 /**
  * Color schemes
  */
@@ -235,7 +240,7 @@ input:not([type=submit],
   --pico-contrast-hover-underline: var(--pico-secondary-hover);
   --pico-contrast-focus: rgba(93, 107, 137, 0.25);
   --pico-contrast-inverse: #fff;
-  --pico-box-shadow: 0.0145rem 0.029rem 0.174rem rgba(129, 145, 181, 0.01698), 0.0335rem 0.067rem 0.402rem rgba(129, 145, 181, 0.024), 0.0625rem 0.125rem 0.75rem rgba(129, 145, 181, 0.03), 0.1125rem 0.225rem 1.35rem rgba(129, 145, 181, 0.036), 0.2085rem 0.417rem 2.502rem rgba(129, 145, 181, 0.04302), 0.5rem 1rem 6rem rgba(129, 145, 181, 0.06), 0 0 0 0.0625rem rgba(129, 145, 181, 0.015);
+  --pico-box-shadow: 0.0145rem 0.029rem 0.174rem 0 rgba(129, 145, 181, 0.01698), 0.0335rem 0.067rem 0.402rem 0 rgba(129, 145, 181, 0.024), 0.0625rem 0.125rem 0.75rem 0 rgba(129, 145, 181, 0.03), 0.1125rem 0.225rem 1.35rem 0 rgba(129, 145, 181, 0.036), 0.2085rem 0.417rem 2.502rem 0 rgba(129, 145, 181, 0.04302), 0.5rem 1rem 2.502rem 0.498rem rgba(129, 145, 181, 0.02802), 0.5rem 1rem 2.502rem 4.002rem rgba(129, 145, 181, 0.0123), 0 0 0 0.0625rem rgba(129, 145, 181, 0.015);
   --pico-h1-color: #2d3138;
   --pico-h2-color: #373c44;
   --pico-h3-color: #424751;
@@ -357,7 +362,7 @@ input:not([type=submit],
     --pico-contrast-hover-underline: var(--pico-contrast-hover);
     --pico-contrast-focus: rgba(207, 213, 226, 0.25);
     --pico-contrast-inverse: #000;
-    --pico-box-shadow: 0.0145rem 0.029rem 0.174rem rgba(7, 8.5, 12, 0.01698), 0.0335rem 0.067rem 0.402rem rgba(7, 8.5, 12, 0.024), 0.0625rem 0.125rem 0.75rem rgba(7, 8.5, 12, 0.03), 0.1125rem 0.225rem 1.35rem rgba(7, 8.5, 12, 0.036), 0.2085rem 0.417rem 2.502rem rgba(7, 8.5, 12, 0.04302), 0.5rem 1rem 6rem rgba(7, 8.5, 12, 0.06), 0 0 0 0.0625rem rgba(7, 8.5, 12, 0.015);
+    --pico-box-shadow: 0.0145rem 0.029rem 0.174rem 0 rgba(7, 8.5, 12, 0.01698), 0.0335rem 0.067rem 0.402rem 0 rgba(7, 8.5, 12, 0.024), 0.0625rem 0.125rem 0.75rem 0 rgba(7, 8.5, 12, 0.03), 0.1125rem 0.225rem 1.35rem 0 rgba(7, 8.5, 12, 0.036), 0.2085rem 0.417rem 2.502rem 0 rgba(7, 8.5, 12, 0.04302), 0.5rem 1rem 2.502rem 0.498rem rgba(7, 8.5, 12, 0.02802), 0.5rem 1rem 2.502rem 4.002rem rgba(7, 8.5, 12, 0.0123), 0 0 0 0.0625rem rgba(7, 8.5, 12, 0.015);
     --pico-h1-color: #f0f1f3;
     --pico-h2-color: #e0e3e7;
     --pico-h3-color: #c2c7d0;
@@ -471,7 +476,7 @@ input:not([type=submit],
   --pico-contrast-hover-underline: var(--pico-contrast-hover);
   --pico-contrast-focus: rgba(207, 213, 226, 0.25);
   --pico-contrast-inverse: #000;
-  --pico-box-shadow: 0.0145rem 0.029rem 0.174rem rgba(7, 8.5, 12, 0.01698), 0.0335rem 0.067rem 0.402rem rgba(7, 8.5, 12, 0.024), 0.0625rem 0.125rem 0.75rem rgba(7, 8.5, 12, 0.03), 0.1125rem 0.225rem 1.35rem rgba(7, 8.5, 12, 0.036), 0.2085rem 0.417rem 2.502rem rgba(7, 8.5, 12, 0.04302), 0.5rem 1rem 6rem rgba(7, 8.5, 12, 0.06), 0 0 0 0.0625rem rgba(7, 8.5, 12, 0.015);
+  --pico-box-shadow: 0.0145rem 0.029rem 0.174rem 0 rgba(7, 8.5, 12, 0.01698), 0.0335rem 0.067rem 0.402rem 0 rgba(7, 8.5, 12, 0.024), 0.0625rem 0.125rem 0.75rem 0 rgba(7, 8.5, 12, 0.03), 0.1125rem 0.225rem 1.35rem 0 rgba(7, 8.5, 12, 0.036), 0.2085rem 0.417rem 2.502rem 0 rgba(7, 8.5, 12, 0.04302), 0.5rem 1rem 2.502rem 0.498rem rgba(7, 8.5, 12, 0.02802), 0.5rem 1rem 2.502rem 4.002rem rgba(7, 8.5, 12, 0.0123), 0 0 0 0.0625rem rgba(7, 8.5, 12, 0.015);
   --pico-h1-color: #f0f1f3;
   --pico-h2-color: #e0e3e7;
   --pico-h3-color: #c2c7d0;
@@ -754,7 +759,7 @@ main {
   margin-bottom: calc(var(--pico-typography-spacing-vertical) * 0.25);
 }
 
-.pico :where(dl, ol, ul) :where(dl, ol, ul) {
+.pico :is(dl, ol, ul) :where(dl, ol, ul) {
   margin: 0;
   margin-top: calc(var(--pico-typography-spacing-vertical) * 0.25);
 }
@@ -1824,21 +1829,26 @@ main {
   background: var(--pico-card-background-color);
   box-shadow: var(--pico-card-box-shadow);
 }
+
 .pico article > header,
-.pico article > footer {
+.pico article > footer,
+.pico dialog > article > form > header,
+.pico dialog > article > form > footer {
   margin-right: calc(var(--pico-block-spacing-horizontal) * -1);
   margin-left: calc(var(--pico-block-spacing-horizontal) * -1);
   padding: calc(var(--pico-block-spacing-vertical) * 0.66) var(--pico-block-spacing-horizontal);
   background-color: var(--pico-card-sectioning-background-color);
 }
-.pico article > header {
+.pico article > header,
+.pico dialog > article > form > header {
   margin-top: calc(var(--pico-block-spacing-vertical) * -1);
   margin-bottom: var(--pico-block-spacing-vertical);
   border-bottom: var(--pico-border-width) solid var(--pico-card-border-color);
   border-top-right-radius: var(--pico-border-radius);
   border-top-left-radius: var(--pico-border-radius);
 }
-.pico article > footer {
+.pico article > footer,
+.pico dialog > article > form > footer {
   margin-top: var(--pico-block-spacing-vertical);
   margin-bottom: calc(var(--pico-block-spacing-vertical) * -1);
   border-top: var(--pico-border-width) solid var(--pico-card-border-color);
@@ -1876,9 +1886,9 @@ main {
 .pico [role=group] > *:not(:first-child),
 .pico [role=group] input:not([type=checkbox], [type=radio]):not(:first-child),
 .pico [role=group] select:not(:first-child) {
-  margin-left: 0;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+  margin-inline-start: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
 }
 .pico [role=search] > *:not(:last-child),
 .pico [role=search] input:not([type=checkbox], [type=radio]):not(:last-child),
@@ -1886,8 +1896,8 @@ main {
 .pico [role=group] > *:not(:last-child),
 .pico [role=group] input:not([type=checkbox], [type=radio]):not(:last-child),
 .pico [role=group] select:not(:last-child) {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
 .pico [role=search] > *:focus,
 .pico [role=search] input:not([type=checkbox], [type=radio]):focus,
@@ -1911,7 +1921,7 @@ main {
 .pico [role=group] [role=button]:not(:first-child),
 .pico [role=group] input:not([type=checkbox], [type=radio]):not(:first-child),
 .pico [role=group] select:not(:first-child) {
-  margin-left: calc(var(--pico-border-width) * -1);
+  margin-inline-start: calc(var(--pico-border-width) * -1);
 }
 .pico [role=search] button,
 .pico [role=search] [type=submit],
@@ -1963,15 +1973,74 @@ main {
   .pico [role=group] [role=button]:focus {
     box-shadow: none;
   }
+  .pico [role=search]:has(> small),
+  .pico [role=group]:has(> small) {
+    flex-wrap: wrap;
+    box-shadow: none;
+  }
+  .pico [role=search]:has(> small) > small,
+  .pico [role=group]:has(> small) > small {
+    flex: 0 0 100%;
+    order: 1;
+    margin-top: calc(var(--pico-spacing) * 0.25);
+  }
+  .pico [role=search]:has(> small) input:not([type=checkbox],
+  [type=radio],
+  [type=submit],
+  [type=button],
+  [type=reset]),
+  .pico [role=search]:has(> small) select,
+  .pico [role=group]:has(> small) input:not([type=checkbox],
+  [type=radio],
+  [type=submit],
+  [type=button],
+  [type=reset]),
+  .pico [role=group]:has(> small) select {
+    flex: 1000 1 0;
+    width: 0;
+    min-width: 0;
+    border-color: var(--pico-border-color);
+  }
+  .pico [role=search]:has(> small) > :has(+ small:last-child),
+  .pico [role=group]:has(> small) > :has(+ small:last-child) {
+    border-start-end-radius: var(--pico-border-radius);
+    border-end-end-radius: var(--pico-border-radius);
+  }
+  .pico [role=search]:has(> small) button:focus,
+  .pico [role=search]:has(> small) [type=submit]:focus,
+  .pico [role=search]:has(> small) [type=reset]:focus,
+  .pico [role=search]:has(> small) [type=button]:focus,
+  .pico [role=search]:has(> small) [role=button]:focus,
+  .pico [role=group]:has(> small) button:focus,
+  .pico [role=group]:has(> small) [type=submit]:focus,
+  .pico [role=group]:has(> small) [type=reset]:focus,
+  .pico [role=group]:has(> small) [type=button]:focus,
+  .pico [role=group]:has(> small) [role=button]:focus {
+    box-shadow: var(--pico-box-shadow);
+  }
+}
+
+.pico :is([role=search], [role=group]) :is([type=date], [type=datetime-local], [type=month], [type=time], [type=week]) {
+  min-width: 0;
+}
+
+.pico :where([role=search], [role=group]) > small {
+  color: var(--pico-muted-color);
 }
 
 .pico [role=search] > *:first-child {
-  border-top-left-radius: 5rem;
-  border-bottom-left-radius: 5rem;
+  border-start-start-radius: 5rem;
+  border-end-start-radius: 5rem;
 }
 .pico [role=search] > *:last-child {
-  border-top-right-radius: 5rem;
-  border-bottom-right-radius: 5rem;
+  border-start-end-radius: 5rem;
+  border-end-end-radius: 5rem;
+}
+@supports selector(:has(*)) {
+  .pico [role=search] > :has(+ small:last-child) {
+    border-start-end-radius: 5rem;
+    border-end-end-radius: 5rem;
+  }
 }
 
 /**
@@ -1995,6 +2064,18 @@ main {
 }
 .pico [aria-busy=true]:not(input, select, textarea, html, form):empty {
   text-align: center;
+}
+
+.pico input:is([type=submit], [type=button], [type=reset])[aria-busy=true] {
+  padding-inline-start: calc(var(--pico-form-element-spacing-horizontal) + 1em + var(--pico-spacing) * 0.5);
+  background-image: var(--pico-icon-loading);
+  background-position: left var(--pico-form-element-spacing-horizontal) center;
+  background-size: 1em auto;
+  background-repeat: no-repeat;
+}
+
+[dir=rtl] .pico input:is([type=submit], [type=button], [type=reset])[aria-busy=true] {
+  background-position: right var(--pico-form-element-spacing-horizontal) center;
 }
 
 .pico button[aria-busy=true],
@@ -2030,7 +2111,6 @@ main {
   min-height: 100%;
   padding: 0;
   border: 0;
-  -webkit-backdrop-filter: var(--pico-modal-overlay-backdrop-filter);
   backdrop-filter: var(--pico-modal-overlay-backdrop-filter);
   background-color: var(--pico-modal-overlay-background-color);
   color: var(--pico-color);
@@ -2038,6 +2118,7 @@ main {
 .pico dialog > article {
   width: 100%;
   max-height: calc(100vh - var(--pico-spacing) * 2);
+  max-height: calc(100dvh - var(--pico-spacing) * 2);
   margin: var(--pico-spacing);
   overflow: auto;
 }
@@ -2051,25 +2132,33 @@ main {
     max-width: 700px;
   }
 }
-.pico dialog > article > header > * {
+.pico dialog > article > header > *,
+.pico dialog > article > form > header > * {
   margin-bottom: 0;
 }
-.pico dialog > article > header :is(a, button)[rel=prev] {
+.pico dialog > article > header :is(a, button)[rel=prev],
+.pico dialog > article > form > header :is(a, button)[rel=prev] {
   margin: 0;
-  margin-left: var(--pico-spacing);
+  margin-inline-start: var(--pico-spacing);
   padding: 0;
   float: right;
+  float: inline-end;
 }
-.pico dialog > article > footer {
-  text-align: right;
+.pico dialog > article > footer,
+.pico dialog > article > form > footer {
+  text-align: end;
 }
 .pico dialog > article > footer button,
-.pico dialog > article > footer [role=button] {
+.pico dialog > article > footer [role=button],
+.pico dialog > article > form > footer button,
+.pico dialog > article > form > footer [role=button] {
   margin-bottom: 0;
 }
 .pico dialog > article > footer button:not(:first-of-type),
-.pico dialog > article > footer [role=button]:not(:first-of-type) {
-  margin-left: calc(var(--pico-spacing) * 0.5);
+.pico dialog > article > footer [role=button]:not(:first-of-type),
+.pico dialog > article > form > footer button:not(:first-of-type),
+.pico dialog > article > form > footer [role=button]:not(:first-of-type) {
+  margin-inline-start: calc(var(--pico-spacing) * 0.5);
 }
 .pico dialog > article :is(a, button)[rel=prev] {
   display: block;
@@ -2077,7 +2166,7 @@ main {
   height: 1rem;
   margin-top: calc(var(--pico-spacing) * -1);
   margin-bottom: var(--pico-spacing);
-  margin-left: auto;
+  margin-inline-start: auto;
   border: none;
   background-image: var(--pico-icon-close);
   background-position: center;
@@ -2114,17 +2203,18 @@ main {
 .pico nav ol,
 .pico nav ul {
   align-items: center;
+  margin-top: 0;
   margin-bottom: 0;
   padding: 0;
   list-style: none;
 }
 .pico nav ol:first-of-type,
 .pico nav ul:first-of-type {
-  margin-left: calc(var(--pico-nav-element-spacing-horizontal) * -1);
+  margin-inline-start: calc(var(--pico-nav-element-spacing-horizontal) * -1);
 }
 .pico nav ol:last-of-type,
 .pico nav ul:last-of-type {
-  margin-right: calc(var(--pico-nav-element-spacing-horizontal) * -1);
+  margin-inline-end: calc(var(--pico-nav-element-spacing-horizontal) * -1);
 }
 .pico nav li {
   display: inline-block;
@@ -2146,6 +2236,7 @@ main {
 .pico nav li input:not([type=checkbox], [type=radio], [type=range], [type=file]),
 .pico nav li select {
   height: auto;
+  margin-top: 0;
   margin-right: inherit;
   margin-bottom: 0;
   margin-left: inherit;
@@ -2194,10 +2285,6 @@ main {
 }
 .pico aside li [role=button] {
   margin: inherit;
-}
-
-[dir=rtl] .pico nav[aria-label=breadcrumb] ul li:not(:last-child) ::after {
-  content: "\\";
 }
 
 /**

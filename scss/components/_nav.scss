@@ -30,15 +30,16 @@
     ol,
     ul {
       align-items: center;
+      margin-top: 0;
       margin-bottom: 0;
       padding: 0;
       list-style: none;
 
       &:first-of-type {
-        margin-left: calc(var(#{$css-var-prefix}nav-element-spacing-horizontal) * -1);
+        margin-inline-start: calc(var(#{$css-var-prefix}nav-element-spacing-horizontal) * -1);
       }
       &:last-of-type {
-        margin-right: calc(var(#{$css-var-prefix}nav-element-spacing-horizontal) * -1);
+        margin-inline-end: calc(var(#{$css-var-prefix}nav-element-spacing-horizontal) * -1);
       }
     }
 
@@ -68,6 +69,7 @@
       input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
       select {
         height: auto;
+        margin-top: 0;
         margin-right: inherit;
         margin-bottom: 0;
         margin-left: inherit;
@@ -139,21 +141,6 @@
       // Minimal support for links as buttons
       [role="button"] {
         margin: inherit;
-      }
-    }
-  }
-
-  // Breadcrumb RTL
-  [dir="rtl"] {
-    #{$parent-selector} nav {
-      &[aria-label="breadcrumb"] {
-        & ul li {
-          &:not(:last-child) {
-            ::after {
-              content: "\\";
-            }
-          }
-        }
       }
     }
   }

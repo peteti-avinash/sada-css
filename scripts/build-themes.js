@@ -4,6 +4,7 @@ const fs = require("fs");
 
 const themeColors = [
   "amber",
+  "azure",
   "blue",
   "cyan",
   "fuchsia",
@@ -49,7 +50,7 @@ createFolderIfNotExists(tempScssFoldername);
 emptyFolder(tempScssFoldername);
 
 // Loop through the theme colors
-themeColors.forEach((themeColor, colorIndex) => {
+themeColors.forEach((themeColor) => {
   // All the versions to generate
   const versions = [
     {
@@ -103,21 +104,8 @@ themeColors.forEach((themeColor, colorIndex) => {
     },
   ];
 
-  const displayAsciiProgress = ({ length, index, color }) => {
-    const progress = Math.round((index / length) * 100);
-    const bar = "■".repeat(progress / 10);
-    const empty = "□".repeat(10 - progress / 10);
-    process.stdout.write(`[@picocss/pico] ✨ ${bar}${empty} ${color}\r`);
-  };
-
   // Loop through the versions
   versions.forEach((version) => {
-    displayAsciiProgress({
-      length: themeColors.length,
-      index: colorIndex,
-      color: themeColor.charAt(0).toUpperCase() + themeColor.slice(1),
-    });
-
     // Create the file
     fs.writeFileSync(
       path.join(tempScssFoldername, `${version.name}.${themeColor}.scss`),
@@ -132,10 +120,6 @@ themeColors.forEach((themeColor, colorIndex) => {
 
     // Write the file
     fs.writeFileSync(path.join(cssFoldername, `${version.name}.${themeColor}.css`), result.css);
-
-    // Clear the console
-    process.stdout.clearLine();
-    process.stdout.cursorTo(0);
   });
 });
 

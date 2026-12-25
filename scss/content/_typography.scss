@@ -123,7 +123,7 @@
 
   // Margin-top for nested lists
   // 1. Remove the margin on nested lists in Chrome, Edge, IE, and Safari
-  #{$parent-selector} :where(dl, ol, ul) :where(dl, ol, ul) {
+  #{$parent-selector} :is(dl, ol, ul) :where(dl, ol, ul) {
     margin: 0; // 1
     margin-top: calc(var(#{$css-var-prefix}typography-spacing-vertical) * 0.25);
   }
