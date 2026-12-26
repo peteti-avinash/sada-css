@@ -10,7 +10,7 @@
   // - sanitize.css v13.0.0 | CC0 1.0 Universal | github.com/csstools/sanitize.css
 
   // Prevent VoiceOver from ignoring list semantics in Safari (opinionated)
-  :where(nav li)::before {
+  :where(#{$parent-selector} nav li)::before {
     float: left;
     content: "\200B";
   }
@@ -78,6 +78,12 @@
               (var(#{$css-var-prefix}border-width) * 2)
           )
           var(#{$css-var-prefix}nav-link-spacing-horizontal);
+      }
+
+      // Groups line up with the text next to them
+      [role="search"],
+      [role="group"] {
+        margin-bottom: 0;
       }
     }
 

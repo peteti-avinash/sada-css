@@ -11,6 +11,10 @@
           <li><a id="nav-link" href="#">Link</a></li>
           <li><button id="nav-button">Button</button></li>
           <li><a id="nav-link-button" href="#" role="button">Link button</a></li>
+          <li id="nav-text">Text</li>
+          <li>
+            <form role="search" id="nav-search"><input type="search" /></form>
+          </li>
         </ul>
         <ul>
           <li>
@@ -60,7 +64,21 @@
         <div></div>
         <div></div>
       </div>
+      <form role="search">
+        <input type="hidden" /><input id="after-hidden" type="search" /><button id="before-hidden">Go</button
+        ><input type="hidden" />
+      </form>
       <article id="card">Card</article>
+      <article id="dark-card" data-theme="dark">
+        <table>
+          <tbody>
+            <tr>
+              <td id="cell">Cell</td>
+              <td id="own-cell" style="--pico-background-color: rgb(1, 2, 3)">Cell</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
     </main>
     <dialog open>
       <article id="dialog">

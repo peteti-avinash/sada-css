@@ -27,6 +27,7 @@
   #{$parent-selector} [type="reset"],
   #{$parent-selector} [type="button"] {
     -webkit-appearance: button;
+    appearance: button;
   }
 
   // Pico
@@ -138,7 +139,7 @@
 
     // Outline (primary)
     #{$parent-selector} :is(button, [type="submit"], [type="button"], [role="button"]).outline,
-    [type="reset"].outline {
+    #{$parent-selector} [type="reset"].outline {
       #{$css-var-prefix}background-color: transparent;
       #{$css-var-prefix}color: var(#{$css-var-prefix}primary);
       #{$css-var-prefix}border-color: var(#{$css-var-prefix}primary);
@@ -153,7 +154,7 @@
     // Outline (secondary)
     #{$parent-selector}
       :is(button, [type="submit"], [type="button"], [role="button"]).outline.secondary,
-    [type="reset"].outline {
+    #{$parent-selector} [type="reset"].outline {
       #{$css-var-prefix}color: var(#{$css-var-prefix}secondary);
       #{$css-var-prefix}border-color: var(#{$css-var-prefix}secondary);
 

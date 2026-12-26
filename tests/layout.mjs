@@ -27,6 +27,10 @@ function check(rtl) {
       near(box("menu").left, box("menu-button").left),
     "#496 link buttons and buttons are on one line in nav": () =>
       near(box("nav-link-button").top, box("nav-button").top),
+    "#699 groups line up with text in nav": () => {
+      const middle = (id) => box(id).top + box(id).height / 2;
+      return near(middle("nav-search"), middle("nav-text"));
+    },
     "#734 one divider in breadcrumbs": () => style("crumb", "::after").content === "none",
     "#672 even space around nested lists": () => {
       const inside = box("nested-last").top - box("nested-first").bottom;
@@ -40,6 +44,9 @@ function check(rtl) {
     "#591 search is round on the outside": () =>
       style("search")[`borderTop${first}Radius`] !== "0px" &&
       style("search")[`borderTop${last}Radius`] === "0px",
+    "#736 hidden inputs do not change the corners": () =>
+      style("after-hidden")[`borderTop${first}Radius`] !== "0px" &&
+      style("before-hidden")[`borderTop${last}Radius`] !== "0px",
     "#733 date input fits in a group": () => {
       const group = box("date-group");
       const button = box("date-button");
@@ -56,6 +63,9 @@ function check(rtl) {
         box("dialog-b").left - box("dialog-a").right,
         box("dialog-a").left - box("dialog-b").right,
       ) > 4,
+    "#497 table cells have the color of their card": () =>
+      style("cell").backgroundColor === style("dark-card").backgroundColor &&
+      style("own-cell").backgroundColor === "rgb(1, 2, 3)",
     "#670 no shadow with a very wide blur": () =>
       style("card")
         .boxShadow.split(/,(?![^(]*\))/)
